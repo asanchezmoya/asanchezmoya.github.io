@@ -13,10 +13,10 @@
   --line: #cfc6b4;
   --line-soft: #d9d0bd;
 
-  /* Subtle 3-tone rotation within the same warm palette */
-  --tone-a: #f6f3ed;
-  --tone-b: #efece6;
-  --tone-c: #e2dccd;
+  /* Subtle-but-visible 3-tone rotation within the same warm palette */
+  --tone-a: #f8f5ef;
+  --tone-b: #e9e2cd;
+  --tone-c: #dccdac;
 
   --font-display: "DM Serif Display", serif;
   --font-body: "Karla", sans-serif;
@@ -64,7 +64,7 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(246, 243, 237, 0.92);
+  background: rgba(248, 245, 239, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
