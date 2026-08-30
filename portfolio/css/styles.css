@@ -13,11 +13,6 @@
   --line: #cfc6b4;
   --line-soft: #d9d0bd;
 
-  /* Subtle-but-visible 3-tone rotation within the same warm palette */
-  --tone-a: #f8f5ef;
-  --tone-b: #e9e2cd;
-  --tone-c: #dccdac;
-
   --font-display: "DM Serif Display", serif;
   --font-body: "Karla", sans-serif;
 
@@ -64,7 +59,7 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(248, 245, 239, 0.92);
+  background: rgba(239, 236, 230, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
@@ -123,7 +118,7 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
 /* ============================
    Hero
    ============================ */
-.hero { padding: 110px 24px 90px; border-bottom: 1px solid var(--line); background: var(--tone-b); }
+.hero { padding: 110px 24px 90px; border-bottom: 1px solid var(--line); }
 
 .hero h1 {
   font-size: clamp(2.2rem, 5vw, 3.4rem);
@@ -166,9 +161,7 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
    Sections
    ============================ */
 .section { padding: 90px 24px; border-bottom: 1px solid var(--line); }
-.tone-a { background: var(--tone-a); }
-.tone-b { background: var(--tone-b); }
-.tone-c { background: var(--tone-c); }
+.section-alt { background: var(--paper-alt); }
 .section-inner { max-width: var(--max-width); margin: 0 auto; }
 
 .section-title { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 28px; }
