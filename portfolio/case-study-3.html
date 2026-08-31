@@ -67,50 +67,6 @@
         rounds of feedback from both management and the annotation team. Those refinements included clearer
         handling of user vocabulary, structured decision aids for annotators, and model anonymization, so
         annotators could judge outputs purely on quality rather than any signal of which model produced them.</p>
-
-      <div class="mock-frame">
-        <div class="mock-topbar">
-          <span>Example 14 of 777</span>
-          <span class="mock-pill">Pending</span>
-        </div>
-        <div class="mock-utterance">
-          <span class="mock-label">Utterance</span>
-          "Hey [Assistant], continue music"
-        </div>
-        <div class="mock-columns">
-          <div class="mock-col a">
-            <div class="mock-col-title">Model A</div>
-            <div class="mock-field">Strategy: <code>Strategy 1</code></div>
-            <div class="mock-field">Task: <code>DelegatedUserDialogAct</code></div>
-            <div class="mock-parse">DelegatedUserDialogAct</div>
-          </div>
-          <div class="mock-col b">
-            <div class="mock-col-title">Model B</div>
-            <div class="mock-field">Strategy: <code>Strategy 2</code></div>
-            <div class="mock-field">Task: <code>resume::MediaItem</code></div>
-            <div class="mock-parse">UserStatedTask
-    :task resume::MediaItem
-        :reference MediaItem
-            :mediaItemType MediaItemType
-                :definedValue MediaItemType_Music</div>
-          </div>
-        </div>
-        <div class="mock-diffsummary">
-          <span>Tasks Match: <strong>False</strong></span>
-          <span>Diff Type: <strong>Strategy 1 vs. Strategy 2</strong></span>
-        </div>
-        <div class="mock-eval">
-          <div class="mock-eval-title">Evaluation — Which model handled this better?</div>
-          <div class="mock-option"><span class="dot"></span> Model A is better</div>
-          <div class="mock-option"><span class="dot"></span> Model B is better</div>
-          <div class="mock-option"><span class="dot"></span> Both good</div>
-          <div class="mock-option"><span class="dot"></span> Both bad</div>
-          <div class="mock-option"><span class="dot"></span> Can't decide</div>
-          <div class="mock-option severe"><span class="dot"></span> Severe mistake (fundamental functionality broken)</div>
-        </div>
-      </div>
-      <p class="mock-caption">Recreated illustration of the side-by-side evaluation interface I designed. Model
-        names and internal task labels are genericized.</p>
     </div>
 
     <div class="cs-block">

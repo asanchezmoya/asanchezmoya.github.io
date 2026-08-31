@@ -514,3 +514,21 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
   margin-top: 10px;
   font-style: italic;
 }
+
+.cs-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--line-soft);
+  margin: 24px 0 4px;
+}
+
+/* Safety net: prevent any long unbroken string (code, URLs, etc.)
+   from forcing horizontal overflow on the page */
+body, .cs-body, .cs-block, .cs-block p, pre, code {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+html, body { overflow-x: hidden; }
