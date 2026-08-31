@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diff-Testing at Scale — Alfonso Sánchez-Moya</title>
+<meta name="description" content="Case study: designing an end-to-end diff-testing workflow that reduced manual annotation effort by 97%.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Karla:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html#home" class="logo">Alfonso Sánchez-Moya</a>
+    <label for="nav-toggle" class="nav-burger" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </label>
+    <nav class="site-nav">
+      <a href="index.html#about">About</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#resume">Resume</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="cs-hero">
+    <div class="section-inner">
+      <a href="index.html#projects" class="cs-back">&larr; Back to Case Studies</a>
+      <p class="cs-eyebrow">Case Study 03</p>
+      <h1>Diff-Testing at Scale</h1>
+      <div class="cs-tags">
+        <span>Applied AI</span>
+        <span>Eval Tooling</span>
+        <span>Process Design</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="cs-body">
+
+    <div class="cs-block">
+      <h2>Problem</h2>
+      <p>When two versions of a language model produce different outputs for the same input, someone has to
+        determine whether that difference represents an improvement, a regression, or a neutral change. This
+        kind of comparison, known as diff testing, was previously unstaffed and handled manually on an ad hoc
+        basis by individual contributors, at real cost in time and consistency, with no dedicated workflow or
+        tooling behind it.</p>
+    </div>
+
+    <div class="cs-block">
+      <h2>Action</h2>
+      <p>I independently designed and built an end-to-end diff-testing workflow from scratch, learning the
+        process as I went and iterating quickly based on feedback. Working with a production dataset of 3,202
+        model differences drawn from 100,000 utterances, I co-built a Python-based pipeline to format and
+        prepare the data for human review.</p>
+      <p>I started with a simple HTML prototype to test the concept, then partnered with tooling engineers to
+        develop it into a fully deployed, side-by-side model evaluation interface, refining it over several
+        rounds of feedback from both management and the annotation team. Those refinements included clearer
+        handling of user vocabulary, structured decision aids for annotators, and model anonymization, so
+        annotators could judge outputs purely on quality rather than any signal of which model produced them.</p>
+
+      <div class="mock-frame">
+        <div class="mock-topbar">
+          <span>Example 14 of 777</span>
+          <span class="mock-pill">Pending</span>
+        </div>
+        <div class="mock-utterance">
+          <span class="mock-label">Utterance</span>
+          "Hey [Assistant], continue music"
+        </div>
+        <div class="mock-columns">
+          <div class="mock-col a">
+            <div class="mock-col-title">Model A</div>
+            <div class="mock-field">Strategy: <code>Strategy 1</code></div>
+            <div class="mock-field">Task: <code>DelegatedUserDialogAct</code></div>
+            <div class="mock-parse">DelegatedUserDialogAct</div>
+          </div>
+          <div class="mock-col b">
+            <div class="mock-col-title">Model B</div>
+            <div class="mock-field">Strategy: <code>Strategy 2</code></div>
+            <div class="mock-field">Task: <code>resume::MediaItem</code></div>
+            <div class="mock-parse">UserStatedTask
+    :task resume::MediaItem
+        :reference MediaItem
+            :mediaItemType MediaItemType
+                :definedValue MediaItemType_Music</div>
+          </div>
+        </div>
+        <div class="mock-diffsummary">
+          <span>Tasks Match: <strong>False</strong></span>
+          <span>Diff Type: <strong>Strategy 1 vs. Strategy 2</strong></span>
+        </div>
+        <div class="mock-eval">
+          <div class="mock-eval-title">Evaluation — Which model handled this better?</div>
+          <div class="mock-option"><span class="dot"></span> Model A is better</div>
+          <div class="mock-option"><span class="dot"></span> Model B is better</div>
+          <div class="mock-option"><span class="dot"></span> Both good</div>
+          <div class="mock-option"><span class="dot"></span> Both bad</div>
+          <div class="mock-option"><span class="dot"></span> Can't decide</div>
+          <div class="mock-option severe"><span class="dot"></span> Severe mistake (fundamental functionality broken)</div>
+        </div>
+      </div>
+      <p class="mock-caption">Recreated illustration of the side-by-side evaluation interface I designed. Model
+        names and internal task labels are genericized.</p>
+    </div>
+
+    <div class="cs-block">
+      <h2>Result</h2>
+      <p>The finished workflow reduced manual annotation effort by 97% compared to the earlier ad hoc process,
+        while giving the team a systematic, repeatable way to evaluate model differences at scale. I presented
+        the project's progress and results to the team and in a wider annotation quality review, and it was
+        recognized positively by leadership as a meaningful improvement to how the team approached model
+        evaluation.</p>
+    </div>
+
+    <div class="cs-block">
+      <h2>Reflection</h2>
+      <p>Building this from nothing, with no existing workflow to model it on, taught me that the biggest
+        efficiency gains often come from formalizing work that everyone already knows is inefficient but no one
+        has had the time to fix. The anonymization piece in particular stuck with me: even experienced
+        annotators carry unconscious bias toward outputs they believe come from a "better" model, and removing
+        that signal entirely was what made the resulting judgments trustworthy.</p>
+    </div>
+
+  </div>
+
+  <div class="cs-nextprev">
+    <a href="index.html#projects">&larr; Back to all Case Studies</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 Alfonso Sánchez-Moya.</p>
+</footer>
+
+</body>
+</html>
